@@ -1,0 +1,74 @@
+{
+  "source_csv": "CodeAndDataSets/dataset/event_encode.csv",
+  "total_records": 104068,
+  "total_unique_unordered_keys": 78051,
+  "outer_seed": 42,
+  "folds": [
+    {
+      "fold": 0,
+      "train_count": 72847,
+      "val_count": 10407,
+      "test_count": 20814,
+      "train_pos_ratio": 0.500007,
+      "val_pos_ratio": 0.500048,
+      "test_pos_ratio": 0.499952,
+      "train_unique_keys": 54635,
+      "val_unique_keys": 7805,
+      "test_unique_keys": 15611,
+      "zero_key_overlap_verified": true
+    },
+    {
+      "fold": 1,
+      "train_count": 72847,
+      "val_count": 10408,
+      "test_count": 20813,
+      "train_pos_ratio": 0.500007,
+      "val_pos_ratio": 0.5,
+      "test_pos_ratio": 0.499976,
+      "train_unique_keys": 54635,
+      "val_unique_keys": 7806,
+      "test_unique_keys": 15610,
+      "zero_key_overlap_verified": true
+    },
+    {
+      "fold": 2,
+      "train_count": 72845,
+      "val_count": 10408,
+      "test_count": 20815,
+      "train_pos_ratio": 0.499966,
+      "val_pos_ratio": 0.5,
+      "test_pos_ratio": 0.50012,
+      "train_unique_keys": 54635,
+      "val_unique_keys": 7806,
+      "test_unique_keys": 15610,
+      "zero_key_overlap_verified": true
+    },
+    {
+      "fold": 3,
+      "train_count": 72847,
+      "val_count": 10408,
+      "test_count": 20813,
+      "train_pos_ratio": 0.500007,
+      "val_pos_ratio": 0.5,
+      "test_pos_ratio": 0.499976,
+      "train_unique_keys": 54635,
+      "val_unique_keys": 7806,
+      "test_unique_keys": 15610,
+      "zero_key_overlap_verified": true
+    },
+    {
+      "fold": 4,
+      "train_count": 72847,
+      "val_count": 10408,
+      "test_count": 20813,
+      "train_pos_ratio": 0.500007,
+      "val_pos_ratio": 0.5,
+      "test_pos_ratio": 0.499976,
+      "train_unique_keys": 54635,
+      "val_unique_keys": 7806,
+      "test_unique_keys": 15610,
+      "zero_key_overlap_verified": true
+    }
+  ],
+  "all_assertions_passed": true
+}

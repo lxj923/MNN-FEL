@@ -1,0 +1,26 @@
+# Derived large binary tensors (generated locally via scripts/generate_esm2_embeddings.py)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Experiment caches, model weights, and logs
+cache/
+checkpoints/
+models/
+logs/
+*.log
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
