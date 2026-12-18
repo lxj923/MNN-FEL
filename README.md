@@ -41,6 +41,13 @@ MNN-FEL/
 │   ├── run_strict_comparison.py     # Strict comparison benchmark & one-sided Wilcoxon summary
 │   ├── run_esm2_150m_and_update_tables.py  # Matched ESM-2 (150M) backbone comparison & paired tests
 │   └── splits/                      # Pre-generated strict_5fold_seed42.npz & summary JSON
+├── strict_coldstart/                # Protein-level cold-start Tasks 2 & 3 and substitution controls (Tables 4–5)
+│   ├── protocol.py                  # Cold-start MNN-FEL wrapper, ESM-2 cosine retrieval, and derangements
+│   ├── generate_coldstart_splits.py # Seed-20261215 5-fold protein split & 1:1 fixed negative verifier
+│   ├── run_coldstart_mnnfel.py      # 5-fold MNN-FEL training, validation alpha sweep, and inference controls
+│   ├── analyze_coldstart_results.py # Metric aggregation, exact Wilcoxon contrasts, and sensitivity plots
+│   ├── frozen.json                  # Frozen protocol configuration and split SHA-256 contract
+│   └── splits/                      # Pre-generated 0.npz–4.npz (fixed 1:1 negatives) & counts.csv
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -110,7 +117,22 @@ python strict_task1/run_strict_comparison.py
 python strict_task1/run_esm2_150m_and_update_tables.py
 ```
 
-### 2. Legacy Directed-Record Task 1 Reference (`CodeAndDataSets/`)
+### 2. Cold-Start Tasks 2 & 3 and Embedding Substitution Controls (`strict_coldstart/`)
+
+Protein-level 5-fold cold-start protocol (`seed=20261215`, ~20% outer test proteins and 15% of remaining proteins reserved for cold-start validation per fold, `Known` training proteins restricted to positive training edges, disjoint canonical unordered pairs with fixed 1:1 without-replacement negative sampling stored in `strict_coldstart/splits/0.npz`–`4.npz`, checkpoint selection by macro validation AUPR across Task 2 `Known–Val` and Task 3 `Val–Val` at $\alpha=1.0$, symmetric bidirectional score averaging, and paired inference controls `Matched`, `Unit`, `Zero`, `Mean`, `Permuted` $\times 20$, and `PermutedUnit` $\times 20$ for Tables 4–5, Supplementary Table 8, and Supplementary Figs. 5–6):
+
+```bash
+# (Optional) Verify or regenerate cold-start 5-fold splits and fixed 1:1 negative pairs
+python strict_coldstart/generate_coldstart_splits.py
+
+# Train 5-fold cold-start MNN-FEL, run validation alpha sweep, and evaluate test & substitution controls
+python strict_coldstart/run_coldstart_mnnfel.py all
+
+# Aggregate Tables 4–5 / Supplementary Table 8 metrics, exact Wilcoxon contrasts, and sensitivity plots
+python strict_coldstart/analyze_coldstart_results.py
+```
+
+### 3. Legacy Directed-Record Task 1 Reference (`CodeAndDataSets/`)
 
 Reproduces the historical 80%/20% directed pair-record entry point referenced in Table 1:
 
